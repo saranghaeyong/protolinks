@@ -3,9 +3,6 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  Maximize2,
-  Minimize2,
-  Trash2,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { isMailtoUrl, isSafeHref } from '../lib/validation';
@@ -60,18 +57,8 @@ function lineToneClass(tone?: CommandOutputLine['tone']): string {
 export function CommandInput({ categories, links, onNavigateAdmin }: CommandInputProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [input, setInput] = useState('');
-  const [expanded, setExpanded] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [history, setHistory] = useState<CommandEntry[]>([
-    {
-      id: 'welcome-entry',
-      command: 'help',
-      lines: [
-        { text: 'Welcome! All destinations above are clickable without typing commands.', tone: 'cyan' },
-        { text: 'Optional commands: help · about · links · portfolio · certificates · projects · stack · admin · clear', tone: 'muted' },
-      ],
-    },
-  ]);
+  const [history, setHistory] = useState<CommandEntry[]>([]);
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState<number>(-1);
 
@@ -89,7 +76,7 @@ export function CommandInput({ categories, links, onNavigateAdmin }: CommandInpu
     const trimmed = rawCommand.trim();
     if (!trimmed) return;
 
-    const cmd = trimmed.toLowerCase();
+    const cmd = trimmed.replace(/^\/+/, '').toLowerCase();
     setCmdHistory((prev) => [trimmed, ...prev.filter((c) => c !== trimmed)].slice(0, 25));
     setHistoryIndex(-1);
 
@@ -120,16 +107,16 @@ export function CommandInput({ categories, links, onNavigateAdmin }: CommandInpu
     switch (cmd) {
       case 'help':
         lines = [
-          { text: 'Optional interactive commands (no CLI experience required):', tone: 'cyan' },
-          { text: '  help          Show this command reference' },
-          { text: '  about         Display identity and focus areas' },
-          { text: '  links         List all visible directory links' },
-          { text: '  portfolio     Show the primary portfolio destination' },
-          { text: '  certificates  Show certificate and achievement entries' },
-          { text: '  projects      Show coded software and GitHub projects' },
-          { text: '  stack         List core technologies and tools' },
-          { text: '  admin         Open local directory manager (/admin)' },
-          { text: '  clear         Clear terminal output history' },
+          { text: 'Available commands:', tone: 'cyan' },
+          { text: '  /help          Show this command reference' },
+          { text: '  /about         Display identity and focus areas' },
+          { text: '  /links         List all visible directory links' },
+          { text: '  /portfolio     Show the primary portfolio destination' },
+          { text: '  /certificates  Show certificate and achievement entries' },
+          { text: '  /projects      Show coded software and GitHub projects' },
+          { text: '  /stack         List core technologies and tools' },
+          { text: '  /admin         Open the directory manager' },
+          { text: '  /clear         Clear terminal output history' },
         ];
         break;
 
@@ -303,49 +290,7 @@ export function CommandInput({ categories, links, onNavigateAdmin }: CommandInpu
           </h2>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setHistory([])}
-            title="Clear terminal output (Ctrl+L)"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-terminal)] px-2.5 py-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-          >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-            Clear
-          </button>
-          <button
-            type="button"
-            onClick={() => setExpanded((prev) => !prev)}
-            title={expanded ? 'Collapse terminal height' : 'Expand terminal height'}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-terminal)] px-2.5 py-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
-          >
-            {expanded ? (
-              <>
-                <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Compact
-              </>
-            ) : (
-              <>
-                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Expand
-              </>
-            )}
-          </button>
-        </div>
       </div>
-
-      {/* Clickable quick command buttons */}
-      <div className="mt-4 flex flex-wrap items-center gap-1.5">
-        {AVAILABLE_COMMANDS.map((cmd) => (
-          <button
-            key={cmd}
-            type="button"
-            onClick={() => runCommand(cmd)}
-            className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-terminal)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)] whitespace-nowrap"
-          >
-            {cmd}
-          </button>
-        ))}
       </div>
 
       {/* Terminal viewport */}
@@ -353,13 +298,12 @@ export function CommandInput({ categories, links, onNavigateAdmin }: CommandInpu
         <div
           aria-live="polite"
           className={`space-y-4 overflow-y-auto p-4 font-mono text-xs transition-[max-height] duration-200 sm:text-[13px] ${
-            expanded ? 'max-h-[460px]' : 'max-h-64'
+            'max-h-[360px]'
           }`}
         >
           {history.length === 0 ? (
             <p className="text-[var(--text-muted)]">
-              Terminal cleared. Click a command chip above or type{' '}
-              <span className="text-[var(--accent)]">help</span> to begin.
+              Terminal ready. Type <span className="text-[var(--accent)]">/help</span> to see available commands.
             </p>
           ) : (
             history.map((entry) => (
@@ -425,7 +369,6 @@ export function CommandInput({ categories, links, onNavigateAdmin }: CommandInpu
             className="shrink-0 font-mono text-xs select-none sm:text-[13px]"
           >
             <span className="text-[var(--accent)]">sarang</span>
-            <span className="hidden text-[var(--text-muted)] sm:inline">@linux-mint</span>
             <span className="text-[var(--text-muted)]">:</span>
             <span className="text-[var(--accent-cyan)]">~</span>
             <span className="text-[var(--text-muted)]">$</span>
@@ -437,7 +380,7 @@ export function CommandInput({ categories, links, onNavigateAdmin }: CommandInpu
             value={input}
             onChange={(event) => setInput(event.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="type help, links, stack, projects..."
+            placeholder="type /help, /about, /links..."
             autoComplete="off"
             spellCheck={false}
             className="min-w-0 flex-1 bg-transparent font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none sm:text-sm"
@@ -451,33 +394,7 @@ export function CommandInput({ categories, links, onNavigateAdmin }: CommandInpu
         </form>
       </div>
 
-      {/* Keyboard shortcuts helper */}
-      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-[var(--text-muted)]">
-        <span>
-          <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-terminal)] px-1.5 py-0.5 text-[var(--text-secondary)]">
-            Enter
-          </kbd>{' '}
-          run command
-        </span>
-        <span>
-          <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-terminal)] px-1.5 py-0.5 text-[var(--text-secondary)]">
-            ↑ / ↓
-          </kbd>{' '}
-          history
-        </span>
-        <span>
-          <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-terminal)] px-1.5 py-0.5 text-[var(--text-secondary)]">
-            Ctrl + L
-          </kbd>{' '}
-          clear
-        </span>
-        <span>
-          <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-terminal)] px-1.5 py-0.5 text-[var(--text-secondary)]">
-            Esc
-          </kbd>{' '}
-          unfocus
-        </span>
-      </p>
+>
     </section>
   );
 }
