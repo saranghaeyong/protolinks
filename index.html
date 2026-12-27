@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SARANG.SYS — Personal Link Terminal</title>
+    <meta
+      name="description"
+      content="Explore Sarang R N's minimalist terminal link directory featuring portfolio, resume, projects, certificates, and contact links."
+    />
+    <meta name="author" content="Sarang R N" />
+    <meta name="theme-color" content="#080B0F" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SARANG.SYS" />
+    <meta property="og:title" content="SARANG.SYS — Personal Link Terminal" />
+    <meta
+      property="og:description"
+      content="Explore Sarang R N's minimalist terminal link directory featuring portfolio, resume, projects, certificates, and contact links."
+    />
+    <meta property="og:image" content="/og-preview.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SARANG.SYS — Personal Link Terminal" />
+    <meta
+      name="twitter:description"
+      content="Explore Sarang R N's minimalist terminal link directory featuring portfolio, resume, projects, certificates, and contact links."
+    />
+    <meta name="twitter:image" content="/og-preview.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var key = 'sarang-sys-theme';
+          var saved = localStorage.getItem(key);
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            theme = 'light';
+          }
+          var root = document.documentElement;
+          root.classList.toggle('dark', theme === 'dark');
+          root.style.colorScheme = theme;
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', theme === 'dark' ? '#080B0F' : '#EEF3F6');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sarang R N",
+        "jobTitle": "MCA Graduate - Software Development - Machine Learning",
+        "url": "https://sarangrn.vercel.app/",
+        "sameAs": [
+          "https://github.com/saranghaeyong",
+          "https://www.linkedin.com/in/sarang-r-n-447082326/"
+        ],
+        "description": "Personal digital link directory for Sarang R N covering portfolio, projects, resume, certificates, and contact destinations."
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

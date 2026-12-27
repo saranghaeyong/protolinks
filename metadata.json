@@ -1,0 +1,6 @@
+{
+  "name": "SARANG.SYS",
+  "description": "Personal minimalist terminal link directory for Sarang R N — MCA Graduate, Software Development, and Machine Learning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
