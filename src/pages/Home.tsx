@@ -78,28 +78,29 @@ export function Home({ theme, onToggleTheme, onNavigate }: HomeProps) {
       />
 
       <main>
-        {showBoot ? (
-          <BootSequence onComplete={finishBoot} />
-        ) : (
-          <div className="animate-subtle-in">
-            <Introduction
-              theme={theme}
-              isOnline={isOnline}
-              totalLinks={visibleLinks.length}
-              categoryCount={categories.length}
-              pinnedCount={pinnedCount}
-            />
-            <LinkList
-              categories={categories}
-              links={visibleLinks}
-              loading={loading}
-              error={error}
-              onRetry={refresh}
-            />
-            <TechStack />
-            <CommandInput categories={categories} links={visibleLinks} onNavigateAdmin={() => onNavigate('/admin')} />
-          </div>
-        )}
+        {showBoot && <BootSequence onComplete={finishBoot} />}
+        <div className="animate-subtle-in">
+          <Introduction
+            theme={theme}
+            isOnline={isOnline}
+            totalLinks={visibleLinks.length}
+            categoryCount={categories.length}
+            pinnedCount={pinnedCount}
+          />
+          <LinkList
+            categories={categories}
+            links={visibleLinks}
+            loading={loading}
+            error={error}
+            onRetry={refresh}
+          />
+          <TechStack />
+          <CommandInput
+            categories={categories}
+            links={visibleLinks}
+            onNavigateAdmin={() => onNavigate('/admin')}
+          />
+        </div>
       </main>
 
       <Footer
