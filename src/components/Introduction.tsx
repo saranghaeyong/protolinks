@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Check, Copy, Terminal } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import type { Theme } from '../hooks/useTheme';
-import { LinuxLogo } from './TechLogos';
 
 interface IntroductionProps {
   theme: Theme;
@@ -110,14 +109,6 @@ export function Introduction({
             </a>
 
             <a
-              href="#terminal"
-              className="inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg-terminal)] px-4 py-2.5 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)] whitespace-nowrap"
-            >
-              <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
-              Open Terminal
-            </a>
-
-            <a
               href={PROFILE.portfolioUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -133,7 +124,6 @@ export function Introduction({
         <div className="terminal-surface flex flex-col justify-between overflow-hidden rounded-lg">
           <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-panel-subtle)] px-3.5 py-2">
             <div className="flex items-center gap-2 font-mono text-[11px] text-[var(--text-secondary)]">
-              <LinuxLogo className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>system-info</span>
             </div>
             <button
@@ -173,10 +163,6 @@ export function Introduction({
               <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-[var(--border-subtle)] pb-1.5">
                 <dt className="text-[var(--accent-cyan)]">focus</dt>
                 <dd className="text-right text-[var(--text-primary)]">Software Dev · ML</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-[var(--border-subtle)] pb-1.5">
-                <dt className="text-[var(--accent-cyan)]">host</dt>
-                <dd className="text-right text-[var(--text-primary)]">linux-mint</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-[var(--border-subtle)] pb-1.5">
                 <dt className="text-[var(--accent-cyan)]">shell</dt>
