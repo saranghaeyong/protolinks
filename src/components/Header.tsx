@@ -102,7 +102,7 @@ export function Header({
 
         {/* Center: Working directory prompt (shown on md+) */}
         <div className="hidden min-w-0 items-center justify-center truncate font-mono text-xs text-[var(--text-secondary)] md:flex">
-          <span className="text-[var(--accent)]">sarang@linux-mint</span>
+          <span className="text-[var(--accent)]">sarang</span>
           <span className="mx-0.5 text-[var(--text-muted)]">:</span>
           <span className="truncate text-[var(--accent-cyan)]">{workingDir}</span>
         </div>
