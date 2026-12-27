@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { BootSequence } from '../components/BootSequence';
 import { Footer } from '../components/Footer';
+import { CommandInput } from '../components/CommandInput';
 import { Header } from '../components/Header';
 import { Introduction } from '../components/Introduction';
 import { LinkList } from '../components/LinkList';
@@ -96,6 +97,7 @@ export function Home({ theme, onToggleTheme, onNavigate }: HomeProps) {
               onRetry={refresh}
             />
             <TechStack />
+            <CommandInput categories={categories} links={visibleLinks} onNavigateAdmin={() => onNavigate('/admin')} />
           </div>
         )}
       </main>
