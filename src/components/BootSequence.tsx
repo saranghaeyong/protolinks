@@ -30,7 +30,7 @@ export function BootSequence({ onComplete }: BootSequenceProps) {
     >
       <div className="space-y-3 font-mono text-xs sm:text-sm">
         <p className="text-[var(--text-secondary)]">
-          <span className="text-[var(--accent)]">sarang@linux-mint</span>
+          <span className="text-[var(--accent)]">sarang</span>
           <span>:</span>
           <span className="text-[var(--accent-cyan)]">~/workspace</span>
           <span>$ </span>

@@ -32,7 +32,7 @@ export function Admin({ theme, onToggleTheme, onNavigate }: AdminProps) {
   ];
 
   return (
-    <TerminalWindow maxWidthClass="max-w-[1180px]" dockLabel="sarang@linux-mint: ~/workspace/admin">
+    <TerminalWindow maxWidthClass="max-w-[1180px]" dockLabel="sarang: ~/workspace/admin">
       <Header
         theme={theme}
         onToggleTheme={onToggleTheme}

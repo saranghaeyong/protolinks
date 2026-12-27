@@ -331,7 +331,7 @@ export function AdminDashboard({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs text-[var(--text-secondary)]">
-              <span className="text-[var(--accent)]">sarang@linux-mint</span>
+              <span className="text-[var(--accent)]">sarang</span>
               <span className="text-[var(--text-muted)]">:</span>
               <span className="text-[var(--accent-cyan)]">~/workspace/admin</span>
               <span className="text-[var(--text-muted)]">$ </span>

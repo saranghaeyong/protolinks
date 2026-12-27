@@ -7,9 +7,9 @@
   <circle cx="120" cy="86" r="8" fill="#FEBC2E"/>
   <circle cx="148" cy="86" r="8" fill="#28C840"/>
   <text x="184" y="93" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" fill="#E8F0F5" font-weight="600">SARANG.SYS</text>
-  <text x="600" y="93" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#36D9FF">sarang@linux-mint: ~/workspace</text>
+  <text x="600" y="93" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#36D9FF">sarang: ~/workspace</text>
   <text x="1108" y="93" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#39FF88">SYSTEM ONLINE</text>
-  <text x="108" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" fill="#39FF88">sarang@linux-mint:~/workspace$ whoami</text>
+  <text x="108" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" fill="#39FF88">sarang:~/workspace$ whoami</text>
   <text x="108" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="82" font-weight="700" fill="#E8F0F5">Sarang R N</text>
   <text x="108" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" fill="#36D9FF">MCA Graduate - Software Development - Machine Learning</text>
   <line x1="108" y1="454" x2="1092" y2="454" stroke="#1F2A36" stroke-width="1.5"/>
