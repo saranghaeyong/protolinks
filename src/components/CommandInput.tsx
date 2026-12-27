@@ -205,7 +205,7 @@ export function CommandInput({ categories, links, onNavigateAdmin }: CommandInpu
       default:
         lines = [
           {
-            text: `bash: ${trimmed}: command not found. Click any command chip above or type "help".`,
+            text: `bash: ${trimmed}: command not found. Type /help to see available commands.`,
             tone: 'error',
           },
         ];
@@ -277,8 +277,6 @@ export function CommandInput({ categories, links, onNavigateAdmin }: CommandInpu
             Interactive Terminal
           </h2>
         </div>
-
-      </div>
       </div>
 
       {/* Terminal viewport */}
