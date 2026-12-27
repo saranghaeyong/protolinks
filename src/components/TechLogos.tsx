@@ -137,7 +137,6 @@ export const TECH_STACK_ITEMS: TechItem[] = [
   { id: 'linux', name: 'Linux', category: 'Operating System', colorClass: 'group-hover:text-[#A66E00] dark:group-hover:text-[#FCC624]', Logo: LinuxLogo },
   { id: 'github', name: 'GitHub', category: 'Version Control', colorClass: 'group-hover:text-[var(--text-primary)]', Logo: GitHubLogo },
   { id: 'vercel', name: 'Vercel', category: 'Cloud Hosting', colorClass: 'group-hover:text-[var(--text-primary)]', Logo: VercelLogo },
-  { id: 'google-ai', name: 'Google AI', category: 'AI & ML Platform', colorClass: 'group-hover:text-[#1A73E8] dark:group-hover:text-[#60A5FA]', Logo: GoogleAiLogo },
   { id: 'javascript', name: 'JavaScript', category: 'Language', colorClass: 'group-hover:text-[#9A7B00] dark:group-hover:text-[#F7DF1E]', Logo: JavaScriptLogo },
   { id: 'typescript', name: 'TypeScript', category: 'Typed Language', colorClass: 'group-hover:text-[#2563EB] dark:group-hover:text-[#5B9EFF]', Logo: TypeScriptLogo },
   { id: 'react', name: 'React', category: 'UI Library', colorClass: 'group-hover:text-[#087EA4] dark:group-hover:text-[#61DAFB]', Logo: ReactLogo },
