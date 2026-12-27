@@ -27,18 +27,6 @@ interface CommandInputProps {
   onNavigateAdmin?: () => void;
 }
 
-const AVAILABLE_COMMANDS = [
-  'help',
-  'about',
-  'links',
-  'portfolio',
-  'certificates',
-  'projects',
-  'stack',
-  'admin',
-  'clear',
-] as const;
-
 function lineToneClass(tone?: CommandOutputLine['tone']): string {
   switch (tone) {
     case 'accent':
@@ -394,7 +382,6 @@ export function CommandInput({ categories, links, onNavigateAdmin }: CommandInpu
         </form>
       </div>
 
->
     </section>
   );
 }
