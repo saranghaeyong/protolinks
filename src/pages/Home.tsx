@@ -1,12 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
 import { BootSequence } from '../components/BootSequence';
-import { CommandInput } from '../components/CommandInput';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { Introduction } from '../components/Introduction';
 import { LinkList } from '../components/LinkList';
 import { TechStack } from '../components/TechStack';
-import { TerminalWindow } from '../components/TerminalWindow';
 import { useDirectory } from '../hooks/useDirectory';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import type { Theme } from '../hooks/useTheme';
@@ -54,12 +52,12 @@ export function Home({ theme, onToggleTheme, onNavigate }: HomeProps) {
     { label: 'Overview', href: '#overview' },
     { label: 'Directory', href: '#destinations' },
     { label: 'Stack', href: '#stack' },
-    { label: 'Terminal', href: '#terminal' },
     { label: 'Admin', href: '/admin', onClick: () => onNavigate('/admin') },
   ];
 
   return (
-    <TerminalWindow dockLabel="sarang@linux-mint: ~/workspace">
+    <div className="min-h-screen px-2.5 py-3 sm:px-5 sm:py-6 lg:px-8 lg:py-8">
+      <div className="terminal-panel mx-auto w-full max-w-[1180px] overflow-hidden rounded-xl">
       <a
         href="#destinations"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--accent)] focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[var(--accent-contrast)]"
@@ -98,11 +96,6 @@ export function Home({ theme, onToggleTheme, onNavigate }: HomeProps) {
               onRetry={refresh}
             />
             <TechStack />
-            <CommandInput
-              categories={categories}
-              links={visibleLinks}
-              onNavigateAdmin={() => onNavigate('/admin')}
-            />
           </div>
         )}
       </main>
@@ -112,6 +105,7 @@ export function Home({ theme, onToggleTheme, onNavigate }: HomeProps) {
         links={visibleLinks}
         onNavigateAdmin={() => onNavigate('/admin')}
       />
-    </TerminalWindow>
+      </div>
+    </div>
   );
 }
