@@ -28,7 +28,7 @@ interface TerminalWindowProps {
 export function TerminalWindow({
   children,
   maxWidthClass = 'max-w-[1180px]',
-  dockLabel = 'sarang@linux-mint: ~/workspace',
+  dockLabel = 'sarang: ~/workspace',
 }: TerminalWindowProps) {
   const [isMaximized, setIsMaximized] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
