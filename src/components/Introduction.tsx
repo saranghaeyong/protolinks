@@ -5,10 +5,6 @@ import type { Theme } from '../hooks/useTheme';
 
 interface IntroductionProps {
   theme: Theme;
-  isOnline: boolean;
-  totalLinks: number;
-  categoryCount: number;
-  pinnedCount: number;
 }
 
 function prefersReducedMotion(): boolean {
@@ -18,10 +14,6 @@ function prefersReducedMotion(): boolean {
 
 export function Introduction({
   theme,
-  isOnline,
-  totalLinks,
-  categoryCount,
-  pinnedCount,
 }: IntroductionProps) {
   const [typedGreeting, setTypedGreeting] = useState<string>(() =>
     prefersReducedMotion() ? PROFILE.greeting : '',
@@ -192,37 +184,6 @@ export function Introduction({
         </div>
       </div>
 
-      {/* Full-width 4-column live dashboard metrics strip */}
-      <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-terminal)] px-4 py-3.5">
-          <p className="font-mono text-[11px] text-[var(--text-secondary)]">Indexed Links</p>
-          <p className="mt-1 font-mono text-2xl font-bold text-[var(--text-primary)] tabular-nums">
-            {totalLinks}
-          </p>
-        </div>
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-terminal)] px-4 py-3.5">
-          <p className="font-mono text-[11px] text-[var(--text-secondary)]">Categories</p>
-          <p className="mt-1 font-mono text-2xl font-bold text-[var(--accent-cyan)] tabular-nums">
-            {categoryCount}
-          </p>
-        </div>
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-terminal)] px-4 py-3.5">
-          <p className="font-mono text-[11px] text-[var(--text-secondary)]">Pinned</p>
-          <p className="mt-1 font-mono text-2xl font-bold text-[var(--text-primary)] tabular-nums">
-            {pinnedCount}
-          </p>
-        </div>
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-terminal)] px-4 py-3.5">
-          <p className="font-mono text-[11px] text-[var(--text-secondary)]">Connection</p>
-          <p
-            className={`mt-1 font-mono text-2xl font-bold ${
-              isOnline ? 'text-[var(--accent)]' : 'text-[var(--warning)]'
-            }`}
-          >
-            {isOnline ? 'Online' : 'Offline'}
-          </p>
-        </div>
-      </div>
     </section>
   );
 }
