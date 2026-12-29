@@ -35,11 +35,6 @@ export function Home({ theme, onToggleTheme, onNavigate }: HomeProps) {
   const [showBoot, setShowBoot] = useState<boolean>(shouldShowBootSequence);
 
   const visibleLinks = useMemo(() => links.filter((link) => link.is_visible), [links]);
-  const pinnedCount = useMemo(
-    () => visibleLinks.filter((link) => link.is_featured).length,
-    [visibleLinks],
-  );
-
   const finishBoot = useCallback(() => {
     setShowBoot(false);
     try {
@@ -53,7 +48,6 @@ export function Home({ theme, onToggleTheme, onNavigate }: HomeProps) {
     { label: 'Overview', href: '#overview' },
     { label: 'Directory', href: '#destinations' },
     { label: 'Stack', href: '#stack' },
-    { label: 'Admin', href: '/admin', onClick: () => onNavigate('/admin') },
   ];
 
   return (
@@ -82,10 +76,6 @@ export function Home({ theme, onToggleTheme, onNavigate }: HomeProps) {
         <div className="animate-subtle-in">
           <Introduction
             theme={theme}
-            isOnline={isOnline}
-            totalLinks={visibleLinks.length}
-            categoryCount={categories.length}
-            pinnedCount={pinnedCount}
           />
           <LinkList
             categories={categories}
