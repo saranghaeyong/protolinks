@@ -96,7 +96,6 @@ export function Home({ theme, onToggleTheme, onNavigate }: HomeProps) {
       <Footer
         categories={categories}
         links={visibleLinks}
-        onNavigateAdmin={() => onNavigate('/admin')}
       />
       </div>
     </div>

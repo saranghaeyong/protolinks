@@ -1,4 +1,4 @@
-import { ArrowUpRight, Settings2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { isMailtoUrl, isSafeHref } from '../lib/validation';
 import type { Category, LinkRecord } from '../types/database';
@@ -7,10 +7,9 @@ import { SarangSysLogo } from './TechLogos';
 interface FooterProps {
   categories?: Category[];
   links?: LinkRecord[];
-  onNavigateAdmin?: () => void;
 }
 
-export function Footer({ categories = [], links = [], onNavigateAdmin }: FooterProps) {
+export function Footer({ categories = [], links = [] }: FooterProps) {
   const socialCategoryIds = new Set(
     categories
       .filter((c) => c.slug.includes('social') || c.slug.includes('contact'))
@@ -63,19 +62,6 @@ export function Footer({ categories = [], links = [], onNavigateAdmin }: FooterP
           </nav>
         )}
 
-        {onNavigateAdmin && (
-          <a
-            href="/admin"
-            onClick={(event) => {
-              event.preventDefault();
-              onNavigateAdmin();
-            }}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-terminal)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)] whitespace-nowrap"
-          >
-            <Settings2 className="h-3 w-3" aria-hidden="true" />
-            Manage Links
-          </a>
-        )}
       </div>
     </footer>
   );
