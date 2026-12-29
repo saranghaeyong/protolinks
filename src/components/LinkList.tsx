@@ -21,8 +21,6 @@ export function LinkList({ categories, links, loading, error, onRetry }: LinkLis
     [categories],
   );
 
-  const featuredLinks = useMemo(() => links.filter((link) => link.is_featured), [links]);
-
   const filteredLinks = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     return links.filter((link) => {
@@ -91,43 +89,6 @@ export function LinkList({ categories, links, loading, error, onRetry }: LinkLis
 
   return (
     <div id="destinations" className="divide-y divide-[var(--border-subtle)]">
-      {/* Featured / Pinned Cards */}
-      {featuredLinks.length > 0 && (
-        <section id="featured" aria-labelledby="featured-heading" className="px-4 py-8 sm:px-7 lg:px-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <p className="font-mono text-xs text-[var(--text-secondary)]">
-                <span className="text-[var(--accent)]">{PROFILE.promptUser}</span>
-                <span className="text-[var(--text-muted)]">:</span>
-                <span className="text-[var(--accent-cyan)]">{PROFILE.promptDir}</span>
-                <span className="text-[var(--text-muted)]">$ </span>
-                <span className="text-[var(--text-primary)]">ls ./featured</span>
-              </p>
-              <h2
-                id="featured-heading"
-                className="mt-1.5 font-mono text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl"
-              >
-                Pinned Destinations
-              </h2>
-            </div>
-            <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
-              {featuredLinks.length} pinned
-            </span>
-          </div>
-
-          <div className="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredLinks.map((link) => (
-              <LinkItem
-                key={`featured-${link.id}`}
-                link={link}
-                categoryName={categoryNameMap.get(link.category_id)}
-                variant="card"
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
       {/* Full Searchable Directory */}
       <section aria-labelledby="directory-heading" className="px-4 py-8 sm:px-7 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
