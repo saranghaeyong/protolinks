@@ -19,6 +19,7 @@ export function Footer({ categories = [], links = [] }: FooterProps) {
   const quickSocialLinks = links.filter((link) => {
     if (!isSafeHref(link.url)) return false;
     const lowerUrl = link.url.toLowerCase();
+    if (lowerUrl.replace(/\/$/, '').endsWith('/admin') || link.title.trim().toLowerCase() === 'manage links') return false;
     return (
       socialCategoryIds.has(link.category_id) ||
       lowerUrl.includes('github.com/') ||
